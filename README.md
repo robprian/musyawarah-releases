@@ -4,21 +4,22 @@ Official public binary releases for **Musyawarah** (Android APK & Windows EXE).
 
 > This repository hosts compiled release installers and release notes only.
 
-## Latest Release: v1.3.6
+## Latest Release: v1.3.7
 
 ### Downloads
-- **Android APK:** [Musyawarah-1.3.6.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.6/Musyawarah-1.3.6.apk)
-- **Windows EXE:** [Musyawarah-1.3.6.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.6/Musyawarah-1.3.6.exe)
+- **Android APK:** [Musyawarah-1.3.7.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.7/Musyawarah-1.3.7.apk)
+- **Windows EXE:** [Musyawarah-1.3.7.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.7/Musyawarah-1.3.7.exe)
 
 Or browse all releases on the [Releases page](https://github.com/robprian/musyawarah-releases/releases).
 
-### SHA-256 Checksums (`v1.3.6`)
+### SHA-256 Checksums (`v1.3.7`)
 ```text
-1927dc78ea6247817f94e30a7ee3891f4a8d52853b91aa64de779030de28e8e2  Musyawarah-1.3.6.apk
-b282297b7db676f0eb9e5a8e5130a889b62dfdcfbfc85e2e04dcbd93ba1a83a2  Musyawarah-1.3.6.exe
+a3a2f79e6e5017e5dc9ff869e021c1207376096dad0ec8800516c31a0ebd140b  Musyawarah-1.3.7.apk
+508247562bcaa9d501ea253cedc8f106a4d8672ba69fdcd0de47a330c96e78b2  Musyawarah-1.3.7.exe
 ```
 
-### What's New in v1.3.6
-- **muse.ai sign-in saved instantly (Android)**: the session is stored the moment login is detected, before reading the profile. Pressing Cancel after signing in keeps the session.
-- **Faster sign-in**: avatar image and animation load in parallel, shorter polling, and the app no longer waits for SOUL/MEMORY to finish before showing you as signed in.
-- Server and web updated to 1.3.6.
+### What's New in v1.3.7
+- **Reliable auto-detect new version**: Multi-tier native update checks across Android (`UpdateChecker`), Windows Desktop (`update_check`), and Web (`/api/latest-release` cache + raw README fallback), re-checking automatically on resume/focus/online/Settings, plus Android "Install unknown apps" permission prompt and banner layout fix.
+- **Fixed Android `muse.ai` sign-in stuck & Cancel losing session**: Detects sign-in via broadened DOM selectors + cookie `authCheck`, returns to the app immediately in 1–4 s without blocking on SOUL/MEMORY scraping, and preserves valid sessions on Done/Cancel/Back.
+- **Fixed Windows EXE signed-in accounts not syncing to Server / Android / Web**: Async `auth_export` with WebView2 retry and vault cookie cache, animated avatar capture on sign-in, and reliable Web/Android `status` refreshes.
+- **Push Sync to All Platforms (Web + Android + EXE)**: Server `sync.push` real-time broadcast (`sync:refresh`), full queue flush, and one-tap **Sync All** / **Push Sync to All Platforms** buttons in Home and Settings.
