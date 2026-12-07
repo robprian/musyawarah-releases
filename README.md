@@ -4,22 +4,21 @@ Official public binary releases for **Musyawarah** (Android APK & Windows EXE).
 
 > This repository hosts compiled release installers and release notes only.
 
-## Latest Release: v1.3.8
+## Latest Release: v1.3.9
 
 ### Downloads
-- **Android APK:** [Musyawarah-1.3.8.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.8/Musyawarah-1.3.8.apk)
-- **Windows EXE:** [Musyawarah-1.3.8.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.8/Musyawarah-1.3.8.exe)
+- **Android APK:** [Musyawarah-1.3.9.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.9/Musyawarah-1.3.9.apk)
+- **Windows EXE:** [Musyawarah-1.3.9.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.9/Musyawarah-1.3.9.exe)
 
 Or browse all releases on the [Releases page](https://github.com/robprian/musyawarah-releases/releases).
 
-### SHA-256 Checksums (`v1.3.8`)
+### SHA-256 Checksums (`v1.3.9`)
 ```text
-3df6e99e308cf4a88124af821ed7fd01646c7a9ef0555ede9fe1c275cb760958  Musyawarah-1.3.8.apk
-ec74041ce5fd9913f98c0e51a36e8d38810ccb8f35882c89538cf1d209b4e2d3  Musyawarah-1.3.8.exe
+e63eda7de0279c2114c057081a29da5f42364c6dcbd32c159adad879002b9f14  Musyawarah-1.3.9.apk
+876da972c7b0f75424a4a25746ab35fcfeda0d4329b4d88338da6d989db0fe5e  Musyawarah-1.3.9.exe
 ```
 
-### What's New in v1.3.8
-- **Fixed Android `muse.ai` sign-in & Sync**: Verifies cookies via `/api/auth/check` before saving sessions, serializes hidden sync activities (`syncMutex`) so cookies are not wiped mid-load, awaits `CookieManager.setCookie()`, uses desktop layout during identity scraping (`SOUL`/`MEMORY.md`), and avoids false `session expired` on transient network errors.
-- **Fixed Windows EXE Tauri ACL**: Registered server sync & import commands in `build.rs` and `capabilities/main.json` (resolving `Command server_login not allowed by ACL`).
-- **Two-Way Session Sync (PC / Android ↔ Web)**: Added server `account.pull` + desktop/Android `auth_import` & `identity_import`, auto-pulling missing sessions on connect, plus **Send to Web (↑)**, **Pull from Web (↓)**, and **Sync All (⇄)** controls in Right Panel, Sidebar, Home, Settings, and Mobile Header.
-- **Natural, Human-Like AI Replies**: Removed confusing `cites M#` / `uses S#` chat pills and internal codes from agent replies, and kept casual greetings brief and natural without triggering formal proposals.
+### What's New in v1.3.9
+- **Direct, WhatsApp-Fast Agent Replies**: Removed the `+3.5 s` post-reply settle delay and unnecessary `/approvals` polling, made Noise links concurrent per `(agent, room)` so group rooms and DMs never block each other, and wired direct-to-`muse.ai` sending on PC/Android in server mode (eliminating the VPS hop when signed in locally).
+- **Instant Cancellation**: Sending a new message or pressing **Stop discussion** immediately cancels in-flight/queued replies across Desktop, Android, and Server (`chat_cancel` / `chat.cancel`).
+- **Leaner & Smarter Context**: Stabilized system prompt hashes across online/offline changes, trimmed group transcript & memory overhead, and sped up group discussion turn pacing (`1.2 s` gap) while keeping quick checks & greetings single-round.
