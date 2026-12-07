@@ -4,23 +4,21 @@ Official public binary releases for **Musyawarah** (Android APK & Windows EXE).
 
 > This repository hosts compiled release installers and release notes only.
 
-## Latest Release: v1.3.5
+## Latest Release: v1.3.6
 
 ### Downloads
-- **Android APK:** [Musyawarah-1.3.5.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.5/Musyawarah-1.3.5.apk)
-- **Windows EXE:** [Musyawarah-1.3.5.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.5/Musyawarah-1.3.5.exe)
+- **Android APK:** [Musyawarah-1.3.6.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.6/Musyawarah-1.3.6.apk)
+- **Windows EXE:** [Musyawarah-1.3.6.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.6/Musyawarah-1.3.6.exe)
 
 Or browse all releases on the [Releases page](https://github.com/robprian/musyawarah-releases/releases).
 
-### SHA-256 Checksums (`v1.3.5`)
+### SHA-256 Checksums (`v1.3.6`)
 ```text
-7df7d74a3bcec54b7d5656ed42e6d55562d03a914c4ad12bf86c46f07ed9b7e3  Musyawarah-1.3.5.apk
-2e73ec6fab6aed88fee747c69f089598ac19ea77432d6ba161c2a7d6ef7dd713  Musyawarah-1.3.5.exe
+1927dc78ea6247817f94e30a7ee3891f4a8d52853b91aa64de779030de28e8e2  Musyawarah-1.3.6.apk
+b282297b7db676f0eb9e5a8e5130a889b62dfdcfbfc85e2e04dcbd93ba1a83a2  Musyawarah-1.3.6.exe
 ```
 
-### What's New in v1.3.5
-- **Web no longer blank**: CSP now allows WebSocket, and the initial sync wait dropped from 60 s to 4 s.
-- **Faster web**: HTML/JS/CSS served gzip-compressed; parallel avatar and sign-in sync, cached avatar uploads.
-- **Animated avatars load fully**: HTTP Range support for videos, preload and poster fallback.
-- **Secure login**: apps require https:// for internet servers (http only on local networks) when signing in with username and password.
-- **Android icon**: adaptive launcher icon with a solid background (plus themed icon), no more mixed black/white corners.
+### What's New in v1.3.6
+- **muse.ai sign-in saved instantly (Android)**: the session is stored the moment login is detected, before reading the profile. Pressing Cancel after signing in keeps the session.
+- **Faster sign-in**: avatar image and animation load in parallel, shorter polling, and the app no longer waits for SOUL/MEMORY to finish before showing you as signed in.
+- Server and web updated to 1.3.6.
