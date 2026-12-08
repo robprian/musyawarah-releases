@@ -1,23 +1,26 @@
 # Musyawarah Releases
 
-Official public binary releases for **Musyawarah** (Android APK & Windows EXE).
+Official public binary releases for **Musyawarah** (Android APK, Windows EXE, and Linux Server/Web bundle).
 
 > This repository hosts compiled release installers and release notes only.
 
-## Latest Release: v1.3.13
+## Latest Release: v1.3.14
 
 ### Downloads
-- **Android APK:** [Musyawarah-1.3.13.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.13/Musyawarah-1.3.13.apk)
-- **Windows EXE:** [Musyawarah-1.3.13.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.13/Musyawarah-1.3.13.exe)
+- **Android APK:** [Musyawarah-1.3.14.apk](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.14/Musyawarah-1.3.14.apk)
+- **Windows EXE:** [Musyawarah-1.3.14.exe](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.14/Musyawarah-1.3.14.exe)
+- **Linux Server / Web:** [musyawarah-server-1.3.14.tar.gz](https://github.com/robprian/musyawarah-releases/releases/download/v1.3.14/musyawarah-server-1.3.14.tar.gz)
 
 Or browse all releases on the [Releases page](https://github.com/robprian/musyawarah-releases/releases).
 
-### SHA-256 Checksums (`v1.3.13`)
-``text
-127623f7dc6cfef5217117a18c3ee7910259f378584950c56f0a6afd8d6f4019  Musyawarah-1.3.13.apk
-b113fe2e7372659980debf6ea398671ac840deadd3ef7489b01c5e086c090ccf  Musyawarah-1.3.13.exe
-``
+### SHA-256 Checksums (`v1.3.14`)
+```text
+1dab2a9e5ac42eed56f2c9224ec1573693bc9f5c927f05372c151bf6a37a8e23  Musyawarah-1.3.14.apk
+cd3819e046a58757a04af262692925431273b7de272181102b022eb3514a6c94  Musyawarah-1.3.14.exe
+e01449296d23cab9fa595ccf3924587c54fc5a36a2f7d96c6b3d60d63c4e2498  musyawarah-server-1.3.14.tar.gz
+```
 
-### What's New in v1.3.13
-- **Fixed `PASSPASSPASS` Stream Duplication Slop:** Locked each `muse.ai` Noise reply to a single active subscription stream ID, retired superseded subscription IDs, and deduplicated `delta.message_done` payloads across Windows Desktop, Server, Web, and Android APK so repeated chunks never concatenate into `PASSPASSPASS\n\nPASS\n\nPASS`.
-- **Anti-Slop Group Discussions & Smart Convergence:** Hardened `isPass`, `isAgree`, `hiddenMsg`, and `cleanChatDisplay` against duplicated tokens/paragraphs, prevented agents from repeating identical answers across discussion rounds, stopped empty Mufakat loops cleanly within 1-4 focused rounds, and tightened system/discussion prompts to skip filler preambles.
+### What's New in v1.3.14
+- **Zero-Wipe Cross-Device Sync (Android ↔ Web ↔ Windows):** Compares session richness (docRichness) on login and merges additively (smartMergeDocs) from whichever session has existing/richer data without wiping Web, backed by isDestructiveWipe client & server ops mass-wipe guards and pulled-first session sync.
+- **Strict Room & Thread Isolation:** Prevents side-chat links from subscribing to main chat or hijacking another group's session_id, enforces one active subscription per Noise connection, and prevents duplicate session collisions in state.threads.
+- **Reliable Group Replies & Video Creation Delivery:** Removes premature 1.5s/8s settle cutoffs during active tool/video runs, extends stream timeouts (90s idle / 360s hard), expands video extraction across widgets/resources/text paths, protects busy in-flight agents from cancellation/double-prompts, and preserves media-only replies/reports.
